@@ -1,0 +1,99 @@
+"""Shared sidebar + global CSS"""
+import streamlit as st
+import os, base64
+
+def _logo_html():
+    lp = os.path.join(os.path.dirname(__file__), "assets", "logo.png")
+    if os.path.exists(lp):
+        with open(lp,"rb") as f:
+            b64 = base64.b64encode(f.read()).decode()
+        return (f'<img src="data:image/png;base64,{b64}" '
+                f'style="width:46px;height:46px;border-radius:12px;object-fit:cover;flex-shrink:0;">')
+    return ('<div style="width:46px;height:46px;border-radius:12px;'
+            'background:linear-gradient(135deg,#6C47FF,#3B4FD4);'
+            'display:flex;align-items:center;justify-content:center;'
+            'font-size:24px;flex-shrink:0;">🧠</div>')
+
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap');
+html,body,[class*="css"]{font-family:'Inter',sans-serif;}
+#MainMenu,footer,header{visibility:hidden;}
+[data-testid="stSidebarNav"]{display:none;}
+[data-testid="stAppViewContainer"],[data-testid="stAppViewContainer"]>.main,[data-testid="stMain"]{background:#0B0F1A;}
+[data-testid="stSidebar"]{background:#0F1322 !important;border-right:1px solid #1C2035;min-width:240px !important;max-width:240px !important;}
+[data-testid="stSidebar"]>div:first-child{padding:0;}
+[data-testid="stSidebar"] .stRadio>label{display:none;}
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"]{gap:1px;padding:0 10px;}
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"] label{
+    display:flex !important;align-items:center !important;
+    padding:9px 14px !important;font-size:14px !important;font-weight:400 !important;
+    color:#7080A0 !important;border-radius:9px !important;cursor:pointer !important;
+    transition:all 0.15s ease !important;margin:1px 0 !important;background:transparent !important;}
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"] label:hover{background:#181F38 !important;color:#CDD6F4 !important;}
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"] label:has(input:checked){
+    background:linear-gradient(90deg,#2D1F6E 0%,#1A1F38 100%) !important;
+    color:#FFFFFF !important;font-weight:600 !important;}
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"] label>div:first-child{display:none !important;}
+[data-testid="metric-container"]{background:#141828 !important;border:1px solid #1C2540 !important;border-radius:14px !important;padding:16px 20px !important;}
+[data-testid="stMetricLabel"]{color:#5A6280 !important;font-size:12px !important;}
+[data-testid="stMetricValue"]{color:#FFFFFF !important;font-size:26px !important;font-weight:700 !important;}
+[data-testid="stMetricDelta"]{color:#50FA7B !important;font-size:11px !important;}
+[data-testid="stExpander"]{background:#141828 !important;border:1px solid #1C2540 !important;border-radius:10px !important;margin-bottom:8px !important;}
+[data-testid="stExpander"] summary{color:#CDD6F4 !important;font-size:14px !important;}
+hr{border-color:#1C2035 !important;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:#0B0F1A;}::-webkit-scrollbar-thumb{background:#252840;border-radius:4px;}
+.los-title{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:#fff;margin:8px 0 4px;line-height:1.2;}
+.los-subtitle{font-size:14px;color:#4A5270;margin:0 0 24px;}
+.los-card{background:#141828;border:1px solid #1C2540;border-radius:12px;padding:14px 16px;margin-bottom:10px;}
+.los-metric-card{background:#141828;border:1px solid #1C2540;border-radius:12px;padding:16px;margin-bottom:8px;}
+.los-metric-icon-label{font-size:12px;color:#4A5270;display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+.los-metric-value{font-size:28px;font-weight:700;color:#fff;line-height:1.1;}
+.los-metric-sub{font-size:12px;color:#50FA7B;margin-top:4px;}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-right:4px;}
+.wb-badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-right:4px;}
+.badge-red{background:#3D0F0F;color:#F87171;}
+.badge-orange{background:#2E1500;color:#FB923C;}
+.badge-yellow{background:#2E1E00;color:#FCD34D;}
+.badge-green{background:#0D2E1F;color:#6EE7B7;}
+.badge-purple{background:#1E1040;color:#A78BFA;}
+.badge-blue{background:#0A1E3D;color:#60A5FA;}
+.badge-cyan{background:#0A2030;color:#67E8F9;}
+.badge-gray{background:#1A1E2E;color:#8892B0;}
+</style>
+"""
+
+NAV = [
+    "📊  Dashboard",
+    "🔍  Knowledge Base",
+    "📝  Submit Knowledge",
+    "🔄  Handover Docs",
+    "📋  SOPs & Compliance",
+    "📣  Announcements",
+    "👥  Team Directory",
+    "📈  Analytics",
+    "📱  QR Code Access",
+    "🛡️  Risk Dashboard",
+]
+
+def render_sidebar(active="Dashboard"):
+    st.markdown(CSS, unsafe_allow_html=True)
+    with st.sidebar:
+        st.markdown(
+            f'<div style="display:flex;align-items:center;gap:12px;padding:22px 16px 16px;">'
+            f'{_logo_html()}'
+            f'<div><div style="font-size:17px;font-weight:700;line-height:1.2;">'
+            f'<span style="color:#fff;">Legacy</span><span style="color:#7C6FFF;">OS</span></div>'
+            f'<div style="font-size:11px;color:#3A3E5A;margin-top:1px;">Knowledge Platform</div>'
+            f'</div></div>',
+            unsafe_allow_html=True
+        )
+        idx = next((i for i,n in enumerate(NAV) if active in n), 0)
+        sel = st.radio("nav", NAV, index=idx, label_visibility="collapsed")
+        st.markdown(
+            '<div style="border-top:1px solid #1C2035;margin:18px 10px 14px;"></div>'
+            '<div style="padding:0 18px;font-size:12px;color:#2A2E4A;line-height:1.8;font-style:italic;">'
+            'Every employee leaves.<br>Their knowledge doesn\'t.</div>',
+            unsafe_allow_html=True
+        )
+    return sel
